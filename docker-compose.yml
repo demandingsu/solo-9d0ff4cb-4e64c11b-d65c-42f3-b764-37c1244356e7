@@ -1,0 +1,14 @@
+services:
+  schedule-api:
+    build: .
+    container_name: small-theater-schedule
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: /data/schedule.db
+    volumes:
+      - schedule-data:/data
+    restart: unless-stopped
+
+volumes:
+  schedule-data:
